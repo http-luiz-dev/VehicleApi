@@ -1,0 +1,46 @@
+package com.micron.vehicles.domain.dto;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+@NoArgsConstructor
+@Data
+public class ModelDTO {	
+
+	private Long id;
+	
+	@NotEmpty(message= "brand field cant't be empty")
+	private String brand;
+	
+	@NotEmpty(message= "Name field cant't be empty")
+	private String modelName;
+	
+	@Pattern(regexp = "\\d{4}" ,message = "The date pattern is yyyy")
+	private String fabricationYear;
+	
+	@Pattern(regexp = "\\d{4}", message = "The date pattern is yyyy")
+	private String modelYear;
+		
+	@NotNull(message= "Quantity of passangers field cant't be null")
+	private Integer passengers;
+
+	public ModelDTO(Long id,  
+			 String brand,
+			 String modelName,
+			 String fabricationYear,
+			 String modelYear,
+			 Integer passengers) {
+	
+		this.id = id;
+		this.brand = brand;
+		this.modelName = modelName;
+		this.fabricationYear = fabricationYear;
+		this.modelYear = modelYear;
+		this.passengers = passengers;
+	}	
+}
