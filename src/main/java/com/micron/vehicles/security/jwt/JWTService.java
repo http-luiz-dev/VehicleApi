@@ -1,4 +1,4 @@
-package com.micron.vehicles;
+package com.micron.vehicles.security.jwt;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;

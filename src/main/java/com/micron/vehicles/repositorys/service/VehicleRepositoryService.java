@@ -28,7 +28,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 
 public class VehicleRepositoryService {
-	protected static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+	public static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
 	private final VehicleRepository repository;
 
@@ -80,9 +80,6 @@ public class VehicleRepositoryService {
 		Plate plate = plateService.findByPlateValue(plateValue);
 		Vehicle vehicle = repository.findByPlateAndRenavam(plate, renavam);
 
-	
-
-		
 		fromDTO(vehicle);
 
 		return vehicle;
@@ -91,7 +88,7 @@ public class VehicleRepositoryService {
 
 	
 	@Transactional
-	public Vehicle updateVehicleToMercoulPlate(String plateValue) {
+	public Vehicle updateVehicleToMercosulPlate(String plateValue) {
 
 		Plate plate = plateService.findByPlateValue(plateValue);
 		
@@ -116,41 +113,7 @@ public class VehicleRepositoryService {
 	}
 
 	public VehicleDTO fromDTO(Vehicle vehicle) {
-		List<TrafficTicketDTO> tickets = vehicle.getTickets().stream()
-				.map(x -> new TrafficTicketDTO(sdf.format(x.getPostingDate()), x.getDescription(), x.getType(), x.getStatus()))
-				.collect(Collectors.toList());
-		PlateDTO plate = plateService.fromDTO(vehicle.getPlate());
-		OwnerDTO owner = ownerService.fromOwnerDTO(vehicle.getOwner());
-		if(vehicle.getPlate() instanceof MercosulPlate && ((MercosulPlate) vehicle.getPlate()).getPreviousPlate() != null) {
-			return new VehicleDTO(
-					vehicle.getId(),
-					vehicle.getPurchaseDate(), 
-					vehicle.getRenavam(), 
-					vehicle.getColor(),
-					vehicle.getModel().getId(), 
-					plate.getLocation(),
-					plate.getService(),
-					((MercosulPlate)vehicle.getPlate()).getPreviousPlate().getPlateValue() ,
-					plate.getPlateValue(),
-					owner.getName(),
-					owner.getCpf(),
-					tickets);
-		}
-		
-		
-		return new VehicleDTO(
-				vehicle.getId(),
-				vehicle.getPurchaseDate(), 
-				vehicle.getRenavam(), 
-				vehicle.getColor(),
-				vehicle.getModel().getId(), 
-				plate.getLocation(),
-				plate.getService(),
-				"none",
-				plate.getPlateValue(),
-				owner.getName(),
-				owner.getCpf(),
-				tickets);
+		return new VehicleDTO(vehicle);
 
 	}
 

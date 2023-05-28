@@ -11,4 +11,5 @@ public interface OwnerRepository extends JpaRepository<Owner,Long> {
 	
 	@Query(value = " SELECT * FROM TB_OWNER WHERE CPF = ? ", nativeQuery = true)
 	Owner findByCpf(String cpf);
+
 }

@@ -4,12 +4,14 @@ import java.net.URI;
 
 import javax.validation.Valid;
 
+import com.micron.vehicles.domain.dto.CredentialsDTO;
+import com.micron.vehicles.domain.dto.TokenDTO;
+import com.micron.vehicles.security.jwt.JWTService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.micron.vehicles.config.service.UserService;
@@ -24,15 +26,34 @@ public class UserController {
 
 	private final UserService userService;
 	private final PasswordEncoder passwordEncoder;
-	
+	private final JWTService jwtService;
+
+	@GetMapping("/{id}")
+	public ResponseEntity<ApplicationUser> getById(@PathVariable Long id){
+		return ResponseEntity.ok().body(userService.findById(id));
+	}
+
 	@PostMapping
-	public ResponseEntity<ApplicationUser> salvar(@RequestBody @Valid ApplicationUser user){
+	public ResponseEntity<ApplicationUser> save(@RequestBody @Valid ApplicationUser user){
 		String encryptedPassword = passwordEncoder.encode(user.getPassword());
 		user.setPassword(encryptedPassword);
-		
-		URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("{id}").
+
+		URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").
 				buildAndExpand(userService.save(user).getId()).toUri();
 		return ResponseEntity.created(uri).build();
 	}
-	
+
+	@PostMapping("/auth")
+	public ResponseEntity<TokenDTO> authenticate(@RequestBody CredentialsDTO credentials){
+		ApplicationUser user = ApplicationUser.builder()
+				.login(credentials.getLogin())
+				.password(credentials.getPassword())
+				.build();
+		UserDetails authenticatedUser = userService.authenticate(user);
+		String token = jwtService.generateToken(user);
+
+		return ResponseEntity.ok().body(new TokenDTO(user.getLogin(), token));
+
+	}
+
 }

@@ -53,10 +53,8 @@ public abstract class Plate implements Serializable{
 		
 		plateValue = service.generatedPlate();
 		if(service instanceof BrazilPlateService) {
-			
 			this.location = location;
 		}else {
-			
 			this.location = "BR-"+location;
 		}
 		

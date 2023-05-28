@@ -89,14 +89,7 @@ public class PlateRepositoryService {
 }
 
 	public PlateDTO fromDTO(Plate plate) {
-		String service = "";
-		
-		if(plate instanceof BrazilPlate) {
-			service = "BrazilPlateService";
-		}else {
-			service = "MercosulPlateService";
-		}
-		
+		String service = (plate instanceof BrazilPlate) ? "BrazilPlateService": "MercosulPlateService";
 		return new PlateDTO(plate.getLocation(), plate.getPlateValue(), service);
 	}
 

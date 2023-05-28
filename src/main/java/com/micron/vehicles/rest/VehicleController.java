@@ -56,6 +56,6 @@ public class VehicleController {
 	
 	@PatchMapping("/{plateValue}")
 	public ResponseEntity<VehicleDTO> updateVehiclePlate(@PathVariable String plateValue){	
-		return ResponseEntity.ok().body(service.fromDTO(service.updateVehicleToMercoulPlate(plateValue)));
+		return ResponseEntity.ok().body(service.fromDTO(service.updateVehicleToMercosulPlate(plateValue)));
 	}	
 }

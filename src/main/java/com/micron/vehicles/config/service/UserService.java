@@ -3,19 +3,29 @@ package com.micron.vehicles.config.service;
 import javax.transaction.Transactional;
 
 import com.micron.vehicles.domain.ApplicationUser;
+import com.micron.vehicles.exception.ObjectNotFoundException;
+import com.micron.vehicles.exception.PasswordNotValidException;
+import com.micron.vehicles.exception.PasswordNotValidException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.micron.vehicles.repositorys.UserRepository;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 
 @Service
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService{
+
+
+	private final PasswordEncoder encoder;
 
 	private final UserRepository repository;	
 	
@@ -23,7 +33,26 @@ public class UserService implements UserDetailsService{
 	public ApplicationUser save(ApplicationUser user) {
 		return repository.save(user);
 	}
-	
+
+	public ApplicationUser findById(Long id) {
+		return repository.findById(id).orElseThrow( () -> new ObjectNotFoundException("User of id: " + id + "not found"));
+	}
+
+
+	public UserDetails authenticate(ApplicationUser user){
+		UserDetails details = loadUserByUsername(user.getLogin());
+		boolean passwordMatches = encoder.matches(user.getPassword(), details.getPassword());
+		if(passwordMatches){
+
+			return details;
+
+		}
+
+			throw new PasswordNotValidException("Password invalid");
+
+
+
+	}
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
