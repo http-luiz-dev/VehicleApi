@@ -1,6 +1,7 @@
 package com.micron.vehicles.rest;
 
 import java.net.URI;
+import java.util.List;
 
 import javax.validation.Valid;
 
@@ -32,6 +33,11 @@ public class UserController {
 	@GetMapping("/{id}")
 	public ResponseEntity<ApplicationUser> getById(@PathVariable Long id){
 		return ResponseEntity.ok().body(userService.findById(id));
+	}
+
+	@GetMapping
+	public ResponseEntity<List<ApplicationUser>> findAll(){
+		return ResponseEntity.ok().body(userService.findAll());
 	}
 
 	@PostMapping

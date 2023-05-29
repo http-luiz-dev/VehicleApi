@@ -20,6 +20,8 @@ import com.micron.vehicles.repositorys.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService{
@@ -38,6 +40,9 @@ public class UserService implements UserDetailsService{
 		return repository.findById(id).orElseThrow( () -> new ObjectNotFoundException("User of id: " + id + "not found"));
 	}
 
+	public List<ApplicationUser> findAll(){
+		return repository.findAll();
+	}
 
 	public UserDetails authenticate(ApplicationUser user){
 		UserDetails details = loadUserByUsername(user.getLogin());
