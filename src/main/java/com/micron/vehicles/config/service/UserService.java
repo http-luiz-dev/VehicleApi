@@ -30,18 +30,18 @@ public class UserService implements UserDetailsService{
 
 	private final PasswordEncoder encoder;
 
-	private final UserRepository repository;	
-	
+	private final UserRepository repository;
+
 	@Transactional
 	public ApplicationUser save(ApplicationUser user) {
-		if(repository.findByLogin(user.getLogin()) != null){
-			throw new UsernamePersitedException("User of login: " + user.getLogin() + "already registered");
+		if(repository.findByLogin(user.getLogin()).orElse(null) != null){
+			throw new UsernamePersitedException("Username already registered");
 		}
 		return repository.save(user);
 	}
 
 	public ApplicationUser findById(Long id) {
-		return repository.findById(id).orElseThrow( () -> new ObjectNotFoundException("User of id: " + id + "not found"));
+		return repository.findById(id).orElseThrow( () -> new ObjectNotFoundException("User of id: " + id + " not found"));
 	}
 
 	public List<ApplicationUser> findAll(){
@@ -57,24 +57,24 @@ public class UserService implements UserDetailsService{
 
 		}
 
-			throw new PasswordNotValidException("Password invalid");
-
+		throw new PasswordNotValidException("Password invalid");
 
 
 	}
+
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		
-	ApplicationUser user = repository.findByLogin(username)
-		.orElseThrow(() -> new UsernameNotFoundException("Username not found"));
-	
-	String[] roles = user.isAdmin() ? new String[] {"ADMIN", "USER"}: new String[]{"USER"};
 
-	return User.builder()
-			.username(user.getLogin())
-			.password(user.getPassword())
-			.roles(roles)
-			.build();
+		ApplicationUser user = repository.findByLogin(username)
+				.orElseThrow(() -> new UsernameNotFoundException("Username not found"));
+
+		String[] roles = user.isAdmin() ? new String[] {"ADMIN", "USER"}: new String[]{"USER"};
+
+		return User.builder()
+				.username(user.getLogin())
+				.password(user.getPassword())
+				.roles(roles)
+				.build();
 	}
-	
+
 }
