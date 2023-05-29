@@ -6,6 +6,7 @@ import com.micron.vehicles.domain.ApplicationUser;
 import com.micron.vehicles.exception.ObjectNotFoundException;
 import com.micron.vehicles.exception.PasswordNotValidException;
 import com.micron.vehicles.exception.PasswordNotValidException;
+import com.micron.vehicles.exception.UsernamePersitedException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.User;
@@ -33,6 +34,9 @@ public class UserService implements UserDetailsService{
 	
 	@Transactional
 	public ApplicationUser save(ApplicationUser user) {
+		if(repository.findByLogin(user.getLogin()) != null){
+			throw new UsernamePersitedException("User of login: " + user.getLogin() + "already registered");
+		}
 		return repository.save(user);
 	}
 

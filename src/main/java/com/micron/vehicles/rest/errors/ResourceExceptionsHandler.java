@@ -94,6 +94,16 @@ public class ResourceExceptionsHandler {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
 	}
 
+	@ExceptionHandler(UsernamePersitedException.class)
+	public ResponseEntity<StandardError> UsernamePersitedExceptionHandler(UsernamePersitedException e , HttpServletRequest request){
+		StandardError err = new StandardError();
+		err.setTimestamp(Instant.now());
+		err.setStatus(HttpStatus.FORBIDDEN.value());
+		err.setError("This user is already registered");
+		err.setMessage(e.getMessage());
+		err.setPath(request.getRequestURI());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
+	}
 
 
 
