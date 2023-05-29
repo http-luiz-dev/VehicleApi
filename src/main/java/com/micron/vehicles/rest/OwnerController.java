@@ -13,9 +13,9 @@ import com.micron.vehicles.repositorys.service.OwnerRepositoryService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
+@CrossOrigin("*")
 @RequestMapping(value = "/api/owners")
 @RequiredArgsConstructor
-@CrossOrigin("*")
 public class OwnerController {	
 	
 	

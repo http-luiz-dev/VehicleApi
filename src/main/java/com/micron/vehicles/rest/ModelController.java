@@ -21,8 +21,8 @@ import com.micron.vehicles.domain.dto.ModelDTO;
 import com.micron.vehicles.repositorys.service.ModelRepositoryService;
 
 @RestController
-@RequestMapping(value="/api/models")
 @CrossOrigin("*")
+@RequestMapping(value="/api/models")
 public class ModelController {
 
 	@Autowired

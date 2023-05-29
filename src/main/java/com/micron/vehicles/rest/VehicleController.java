@@ -23,8 +23,8 @@ import com.micron.vehicles.domain.dto.VehicleDTO;
 import com.micron.vehicles.repositorys.service.VehicleRepositoryService;
 
 @RestController
-@RequestMapping("/api/vehicles")
 @CrossOrigin("*")
+@RequestMapping("/api/vehicles")
 public class VehicleController {
 
 	

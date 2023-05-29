@@ -13,9 +13,9 @@ import com.micron.vehicles.repositorys.service.PlateRepositoryService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
+@CrossOrigin("*")
 @RequestMapping("/api/plates")
 @RequiredArgsConstructor
-@CrossOrigin("*")
 public class PlateController {
 
 	private PlateRepositoryService service;

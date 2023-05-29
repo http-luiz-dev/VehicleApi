@@ -20,9 +20,9 @@ import com.micron.vehicles.domain.ApplicationUser;
 import lombok.RequiredArgsConstructor;
 
 @RestController
+@CrossOrigin("*")
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-@CrossOrigin("*")
 public class UserController {
 
 	private final UserService userService;
