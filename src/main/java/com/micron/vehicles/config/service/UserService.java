@@ -26,8 +26,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService{
-
-
 	private final PasswordEncoder encoder;
 
 	private final UserRepository repository;

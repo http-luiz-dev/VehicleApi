@@ -62,7 +62,7 @@ public class SecurityConfig{
 		.antMatchers(HttpMethod.POST, "/api/users")
 			.permitAll()
 			.anyRequest()
-		.permitAll()
+		.hasRole("ADMIN")
 		.and()
 				.sessionManagement()
 				.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
