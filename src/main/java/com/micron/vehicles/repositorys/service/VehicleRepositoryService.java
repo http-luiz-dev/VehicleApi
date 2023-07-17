@@ -67,7 +67,6 @@ public class VehicleRepositoryService {
 	}
 	
 	public List<Vehicle> findAll() {
-
 		return repository.findAll();
 	}
 

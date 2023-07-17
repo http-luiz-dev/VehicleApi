@@ -27,7 +27,18 @@ public class MercosulPlate extends Plate {
 	public MercosulPlate(String location) {
  
 		super(location, new MercosulPlateService());
+		
+		
 
+	}
+	
+	public BrazilPlate getPreviousPlate() {
+		if(previousPlate == null) {
+			BrazilPlate plate = new BrazilPlate();
+			plate.setPlateValue("");
+			return plate;
+		} 
+		return this.previousPlate;
 	}
 	
 	

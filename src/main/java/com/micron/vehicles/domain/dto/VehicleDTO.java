@@ -59,7 +59,7 @@ public class VehicleDTO {
 		this.modelId = vehicle.getModel().getId();
 		this.plateLocation = plate.getLocation();
 		this.service = plate.getService();
-		this.previousPlateValue = ((MercosulPlate)vehicle.getPlate()).getPreviousPlate().getPlateValue();
+		this.previousPlateValue =  (vehicle.getPlate() instanceof MercosulPlate)? ((MercosulPlate)vehicle.getPlate()).getPreviousPlate().getPlateValue(): "";
 		this.plateValue = plate.getPlateValue();
 		this.ownerName = vehicle.getOwner().getName();
 		this.ownerCpf = vehicle.getOwner().getCpf();

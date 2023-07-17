@@ -3,6 +3,7 @@ package com.micron.vehicles.rest;
 import java.net.URI;
 import java.text.ParseException;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
@@ -18,7 +19,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.micron.vehicles.domain.Vehicle;
 import com.micron.vehicles.domain.dto.VehicleDTO;
 import com.micron.vehicles.repositorys.service.VehicleRepositoryService;
 
@@ -32,8 +32,8 @@ public class VehicleController {
 	private VehicleRepositoryService service;
 	
 	@GetMapping("/all")
-	public ResponseEntity<List<Vehicle>> getAll() {	
-		return ResponseEntity.ok().body(service.findAll());	
+	public ResponseEntity<List<VehicleDTO>> getAll() {	
+		return ResponseEntity.ok().body(service.findAll().stream().map( vehicle -> service.fromDTO(vehicle) ).collect(Collectors.toList())  );	
 	}
 	
 	@GetMapping("/{id}")
