@@ -1,14 +1,9 @@
 package com.micron.vehicles.config.service;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
-import com.micron.vehicles.domain.ApplicationUser;
-import com.micron.vehicles.exception.ObjectNotFoundException;
-import com.micron.vehicles.exception.PasswordNotValidException;
-import com.micron.vehicles.exception.PasswordNotValidException;
-import com.micron.vehicles.exception.UsernamePersitedException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -16,12 +11,13 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.micron.vehicles.domain.ApplicationUser;
+import com.micron.vehicles.exception.ObjectNotFoundException;
+import com.micron.vehicles.exception.PasswordNotValidException;
+import com.micron.vehicles.exception.UsernamePersitedException;
 import com.micron.vehicles.repositorys.UserRepository;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.transaction.support.AbstractPlatformTransactionManager;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

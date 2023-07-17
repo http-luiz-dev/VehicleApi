@@ -1,23 +1,20 @@
 package com.micron.vehicles.config;
 
-import com.micron.vehicles.config.service.UserService;
-import com.micron.vehicles.security.jwt.JWTService;
-import com.micron.vehicles.security.jwt.JwtAuthFilter;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.filter.OncePerRequestFilter;
+
+import com.micron.vehicles.config.service.UserService;
+import com.micron.vehicles.security.jwt.JWTService;
+import com.micron.vehicles.security.jwt.JwtAuthFilter;
 
 @Configuration
 public class SecurityConfig{
@@ -61,8 +58,10 @@ public class SecurityConfig{
 			.hasAnyRole("USER", "ADMIN")
 		.antMatchers(HttpMethod.POST, "/api/users")
 			.permitAll()
-			.anyRequest()
-		.hasRole("ADMIN")
+		.antMatchers(HttpMethod.POST, "/api/users/auth")
+			.permitAll()
+		.anyRequest()
+			.hasRole("ADMIN")
 		.and()
 				.sessionManagement()
 				.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
