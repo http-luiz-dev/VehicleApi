@@ -43,7 +43,8 @@ public class SecurityConfig{
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
 		
-		http.csrf()
+		http.cors().and()
+		.csrf()
 		.disable()
 		.authorizeHttpRequests()
 		.antMatchers("/api/vehicles/{plateValue}/{renavam}")
@@ -53,6 +54,8 @@ public class SecurityConfig{
 		.antMatchers("/api/plates/**")
 			.hasRole("ADMIN")
 		.antMatchers("/api/models/{id}")
+			.permitAll()
+		.antMatchers("/api/models//find/{name}")
 			.permitAll()
 		.antMatchers("/api/models/**")
 			.hasRole("ADMIN")

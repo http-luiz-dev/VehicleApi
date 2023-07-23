@@ -6,7 +6,6 @@ import java.util.List;
 import javax.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -61,7 +60,7 @@ public class UserController {
 				.login(credentials.getLogin())
 				.password(credentials.getPassword())
 				.build();
-		UserDetails authenticatedUser = userService.authenticate(user);
+		 userService.authenticate(user);
 		String token = jwtService.generateToken(user);
 
 		return ResponseEntity.ok().body(new TokenDTO(user.getLogin(), token));

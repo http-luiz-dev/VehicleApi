@@ -76,7 +76,7 @@ public class ResourceExceptionsHandler {
 	public ResponseEntity<StandardError> PasswordNotValidExceptionHandler(PasswordNotValidException e , HttpServletRequest request){
 		StandardError err = new StandardError();
 		err.setTimestamp(Instant.now());
-		err.setStatus(HttpStatus.FORBIDDEN.value());
+		err.setStatus(HttpStatus.BAD_REQUEST.value());
 		err.setError("This password is not valid, for this username");
 		err.setMessage(e.getMessage());
 		err.setPath(request.getRequestURI());
@@ -87,7 +87,7 @@ public class ResourceExceptionsHandler {
 	public ResponseEntity<StandardError> PasswordNotValidExceptionHandler(UsernameNotFoundException e , HttpServletRequest request){
 		StandardError err = new StandardError();
 		err.setTimestamp(Instant.now());
-		err.setStatus(HttpStatus.FORBIDDEN.value());
+		err.setStatus(HttpStatus.NOT_FOUND.value());
 		err.setError("This username not valid");
 		err.setMessage(e.getMessage());
 		err.setPath(request.getRequestURI());
