@@ -2,7 +2,6 @@ package com.micron.vehicles.repositorys.service;
 
 import java.text.SimpleDateFormat;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.transaction.Transactional;
 
@@ -16,7 +15,6 @@ import com.micron.vehicles.domain.Plate;
 import com.micron.vehicles.domain.Vehicle;
 import com.micron.vehicles.domain.dto.OwnerDTO;
 import com.micron.vehicles.domain.dto.PlateDTO;
-import com.micron.vehicles.domain.dto.TrafficTicketDTO;
 import com.micron.vehicles.domain.dto.VehicleDTO;
 import com.micron.vehicles.domain.service.BrazilRenavamService;
 import com.micron.vehicles.exception.ObjectNotFoundException;
@@ -46,7 +44,7 @@ public class VehicleRepositoryService {
 		Vehicle savedVehicle = new Vehicle(new BrazilRenavamService());
 
 		savedVehicle.setPurchaseDate(vehicle.getPurchaseDate());
-
+		
 	
 		savedVehicle.setColor(vehicle.getColor());
 		savedVehicle.setPlate(plateService.fromPlate(new PlateDTO(vehicle.getPlateLocation(), vehicle.getService())));

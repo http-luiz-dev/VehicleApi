@@ -27,20 +27,20 @@ public class ModelDTO {
 	private String modelYear;
 		
 	@NotNull(message= "Quantity of passangers field cant't be null")
-	private Integer passengers;
+	private Integer quantityOfPassangers;
 
 	public ModelDTO(Long id,  
 			 String brand,
 			 String modelName,
 			 String fabricationYear,
 			 String modelYear,
-			 Integer passengers) {
+			 Integer quantityOfPassangers) {
 	
 		this.id = id;
 		this.brand = brand;
 		this.modelName = modelName;
 		this.fabricationYear = fabricationYear;
 		this.modelYear = modelYear;
-		this.passengers = passengers;
+		this.quantityOfPassangers = quantityOfPassangers;
 	}	
 }

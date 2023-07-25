@@ -46,7 +46,7 @@ public class ModelController {
 	}
 	
 	@PostMapping
-	public ResponseEntity<ModelDTO> saveModel(@RequestBody @Valid ModelDTO model){	
+	public ResponseEntity<ModelDTO> save(@RequestBody @Valid ModelDTO model){	
 		URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{name}").buildAndExpand((service.save(model)).getModelName()).toUri();
 		return ResponseEntity.created(uri).build();
 	}

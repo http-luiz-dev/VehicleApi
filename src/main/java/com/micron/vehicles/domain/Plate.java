@@ -13,7 +13,7 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.micron.vehicles.domain.service.BrazilPlateService;
+import com.micron.vehicles.domain.service.MercosulPlateService;
 import com.micron.vehicles.domain.service.PlateService;
 
 import lombok.AllArgsConstructor;
@@ -50,11 +50,9 @@ public abstract class Plate implements Serializable{
 	public Plate(String location, PlateService service) {
 		
 		this.location = location;
+		this.plateValue = service.generatedPlate();
 		
-		plateValue = service.generatedPlate();
-		if(service instanceof BrazilPlateService) {
-			this.location = location;
-		}else {
+		if(service instanceof MercosulPlateService) {
 			this.location = "BR-"+location;
 		}
 		

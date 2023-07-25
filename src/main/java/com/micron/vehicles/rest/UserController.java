@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.micron.vehicles.config.service.UserService;
 import com.micron.vehicles.domain.ApplicationUser;
 import com.micron.vehicles.domain.dto.CredentialsDTO;
 import com.micron.vehicles.domain.dto.TokenDTO;
+import com.micron.vehicles.repositorys.service.UserService;
 import com.micron.vehicles.security.jwt.JWTService;
 
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.micron.vehicles.config.service;
+package com.micron.vehicles.repositorys.service;
 
 import java.util.List;
 

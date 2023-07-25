@@ -1,6 +1,5 @@
 package com.micron.vehicles.config;
 
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -27,46 +26,45 @@ public class InitConfig {
 
 	@Autowired
 	private VehicleRepository repository;
-	
 	@Autowired
 	private ModelRepository modelRepository;
 	@Bean
-	public void inicializarVeiculos() throws ParseException {
+	public void mockDataBaseInitializer() {
 		
 		
-		Plate p1 = new BrazilPlate("Belem-PA");
-		Plate p2 = new MercosulPlate("Belem-PA");
+		Plate mockBrazilPlate = new BrazilPlate("Belem-PA");
+		Plate mockMercosulPlate = new MercosulPlate("Belem-PA");
 
 		
-		Owner o1 = new Owner("REMOVIDO", "REMOVIDO");
+		Owner mockOwner = new Owner("REMOVIDO", "REMOVIDO");
+		
+		Date yearFromMockModels = new Date();
+		
+		Model mockModels[] = {
+					new Model("Chevrolet","Onix", yearFromMockModels , yearFromMockModels, 5),
+					new Model("Chevrolet","Prisma", yearFromMockModels ,yearFromMockModels, 5),
+					new Model("Chevrolet","Tracker", yearFromMockModels ,yearFromMockModels, 5),
+					new Model("Chevrolet","S10", yearFromMockModels ,yearFromMockModels, 5),
+					new Model("Chevrolet","Revenge", yearFromMockModels ,yearFromMockModels, 5)
+				};
+		
+		modelRepository.saveAll(Arrays.asList(mockModels));
+		
 	
-	
+		List<TrafficTicket> mockTickets = new ArrayList<>();
 		
-		Date year = new Date();
+		Vehicle mockVehicles[] = {
+				new Vehicle(null, new Date(), "Azul", "11111111111", mockModels[0], mockOwner, mockBrazilPlate, mockTickets ), 
+				new Vehicle(null, new Date(), "Azul", "21111111111",  mockModels[1], mockOwner, mockMercosulPlate, mockTickets )
+		};
 		
-		Model m1 = new Model("Chevrolet","Onix", year ,year, 5);
-		Model m2 = new Model("Chevrolet","Prisma", year ,year, 5);
-		Model m3 = new Model("Chevrolet","Tracker", year ,year, 5);
-		Model m4 = new Model("Chevrolet","S10", year ,year, 5);
-		Model m5 = new Model("Chevrolet","Revenge", year ,year, 5);
-		modelRepository.saveAll(Arrays.asList(m1, m2,m3,m4,m5));
-		
-		//Model m2 = new Model(null, "CHEVROLET", "Onix",new Date() ,new Date(),VehicleType.CAR);
-		//modelRepository.save(m2);
-		List<TrafficTicket> list = new ArrayList<>();
-		 
-	
-		
-		Vehicle v1 = new Vehicle(null, new Date(), "Azul", "11111111111", m1, o1, p1, list );
-		
-		Vehicle v2 = new Vehicle(null, new Date(), "Azul", "21111111111", m2, o1, p2, list );
 
-		p1.setVehicleId(v1);	
-		v1.getTickets().add(new TrafficTicket(null, new Date(),"Multa de velocidade alta", TicketType.SERIUS, PaymentStatus.PENDANT,v1));
-		//o1.addVehicle(v1);
 		
+
+		mockBrazilPlate.setVehicleId(mockVehicles[0]);	
+		mockVehicles[0].addTicket(new TrafficTicket(null, new Date(),"Multa de velocidade alta", TicketType.SERIUS, PaymentStatus.PENDANT, mockVehicles[0]));	
 		
-		repository.saveAll(Arrays.asList(v1, v2));
+		repository.saveAll(Arrays.asList(mockVehicles));
 		
 		
 		

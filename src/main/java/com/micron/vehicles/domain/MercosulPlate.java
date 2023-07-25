@@ -18,8 +18,6 @@ public class MercosulPlate extends Plate {
 
 	private static final long serialVersionUID = 1L;
 	
-
-	
 	@JoinColumn
 	@OneToOne
 	private BrazilPlate previousPlate;
@@ -28,8 +26,6 @@ public class MercosulPlate extends Plate {
  
 		super(location, new MercosulPlateService());
 		
-		
-
 	}
 	
 	public BrazilPlate getPreviousPlate() {

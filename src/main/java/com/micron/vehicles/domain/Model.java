@@ -53,7 +53,6 @@ public class Model implements Serializable {
 	private Date modelYear;
 	
 	@Column(name="Quantidade_De_Passageiros")
-	
 	private Integer quantityOfPassengers;
 	
 	@JsonIgnore

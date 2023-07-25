@@ -91,7 +91,7 @@ public class ResourceExceptionsHandler {
 		err.setError("This username not valid");
 		err.setMessage(e.getMessage());
 		err.setPath(request.getRequestURI());
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(err);
 	}
 
 	@ExceptionHandler(UsernamePersitedException.class)

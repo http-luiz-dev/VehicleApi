@@ -26,7 +26,6 @@ import lombok.NoArgsConstructor;
 @Data
 public class Owner implements Serializable{
 
-	
 	private static final long serialVersionUID = 1L;
 
 	@Id

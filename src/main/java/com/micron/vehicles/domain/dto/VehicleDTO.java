@@ -1,10 +1,7 @@
 package com.micron.vehicles.domain.dto;
 
-import static com.micron.vehicles.repositorys.service.VehicleRepositoryService.sdf;
-
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
@@ -63,7 +60,7 @@ public class VehicleDTO {
 		this.plateValue = plate.getPlateValue();
 		this.ownerName = vehicle.getOwner().getName();
 		this.ownerCpf = vehicle.getOwner().getCpf();
-		this.tickets = vehicle.getTickets().stream().map( ticket -> new TrafficTicketDTO(sdf.format(ticket.getPostingDate()), ticket.getDescription(), ticket.getType(), ticket.getStatus())).collect(Collectors.toList());
+		this.tickets = vehicle.getDTOTickets();
 	}
 
 

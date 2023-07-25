@@ -12,7 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.micron.vehicles.config.service.UserService;
+import com.micron.vehicles.repositorys.service.UserService;
 import com.micron.vehicles.security.jwt.JWTService;
 import com.micron.vehicles.security.jwt.JwtAuthFilter;
 

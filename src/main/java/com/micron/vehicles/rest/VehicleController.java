@@ -47,7 +47,7 @@ public class VehicleController {
 	}
 	
 	@PostMapping
-	public ResponseEntity<VehicleDTO> postVehicle(@RequestBody @Valid VehicleDTO vehicle) throws ParseException {
+	public ResponseEntity<VehicleDTO> save(@RequestBody @Valid VehicleDTO vehicle) throws ParseException {
 		URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(service.fromDTO(service.save(vehicle)).getId()).toUri();
 
 		return ResponseEntity.created(uri).build();
