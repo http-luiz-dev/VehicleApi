@@ -42,19 +42,21 @@ public class VehicleRepositoryService {
 	public Vehicle save(VehicleDTO vehicle) {
 
 		Vehicle savedVehicle = new Vehicle(new BrazilRenavamService());
-
-		savedVehicle.setPurchaseDate(vehicle.getPurchaseDate());
 		
-	
+		OwnerDTO ownerData = new OwnerDTO(vehicle.getOwnerName(), vehicle.getOwnerCpf());
+		
+		ownerService.verifyDivergentInformationExceptionFromOwner(ownerData);
+		Owner owner = ownerService.loadOrCreateOwner(ownerData);
+		Model model = modelService.findById(vehicle.getModelId());
+		
+		savedVehicle.setPurchaseDate(vehicle.getPurchaseDate());
 		savedVehicle.setColor(vehicle.getColor());
 		savedVehicle.setPlate(plateService.fromPlate(new PlateDTO(vehicle.getPlateLocation(), vehicle.getService())));
-
-		Owner owner = ownerService.fromOwner(new OwnerDTO(vehicle.getOwnerName(), vehicle.getOwnerCpf()));
-		Model model = modelService.findById(vehicle.getModelId());
-
 		savedVehicle.setModel(model);
+		
 		owner.addVehicle(savedVehicle);
 		savedVehicle.setOwner(owner);
+		
 		repository.save(savedVehicle);
 		return savedVehicle;
 
