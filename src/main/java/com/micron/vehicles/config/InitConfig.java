@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 import com.micron.vehicles.domain.BrazilPlate;
 import com.micron.vehicles.domain.MercosulPlate;
@@ -22,6 +23,7 @@ import com.micron.vehicles.repositorys.ModelRepository;
 import com.micron.vehicles.repositorys.VehicleRepository;
 
 @Configuration
+@Profile("dev")
 public class InitConfig {
 
 	@Autowired
