@@ -49,6 +49,8 @@ public class SecurityConfig{
 		.authorizeHttpRequests()
 		.antMatchers("/api/vehicles/{plateValue}/{renavam}")
 		.permitAll()
+		.antMatchers("/api/vehicle/owner/{cpf}")
+		.permitAll()
 		.antMatchers("/api/vehicles/**")
 			.hasRole("ADMIN")
 		.antMatchers("/api/plates/**")

@@ -106,6 +106,17 @@ public class ResourceExceptionsHandler {
 	}
 
 
+	@ExceptionHandler(ArrayIndexOutOfBoundsException.class)
+	public ResponseEntity<StandardError> ArrayIndexOutOfBoundsExceptionHandler(ArrayIndexOutOfBoundsException e , HttpServletRequest request){
+		StandardError err = new StandardError();
+		err.setTimestamp(Instant.now());
+		err.setStatus(HttpStatus.BAD_REQUEST.value());
+		err.setError("JWT invalid");
+		err.setMessage("Token invalid");
+		err.setPath(request.getRequestURI());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
+	}
+
 
 
 }

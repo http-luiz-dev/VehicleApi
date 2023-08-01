@@ -1,6 +1,5 @@
 package com.micron.vehicles.repositorys.service;
 
-import java.text.SimpleDateFormat;
 import java.util.List;
 
 import javax.transaction.Transactional;
@@ -26,8 +25,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 
 public class VehicleRepositoryService {
-	public static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-
+	
 	private final VehicleRepository repository;
 
 	private final PlateRepositoryService plateService;
@@ -66,6 +64,11 @@ public class VehicleRepositoryService {
 		return repository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Vehicle of id " + id + "Not found"));
 	}
 	
+	public List<Vehicle> findAllByOwnerCpf(String ownerCpf){
+		Owner owner = ownerService.findByCpf(ownerCpf);
+		return repository.findAllByOwner(owner);
+	}
+	
 	public List<Vehicle> findAll() {
 		return repository.findAll();
 	}
@@ -78,8 +81,6 @@ public class VehicleRepositoryService {
 		
 		Plate plate = plateService.findByPlateValue(plateValue);
 		Vehicle vehicle = repository.findByPlateAndRenavam(plate, renavam);
-
-		fromDTO(vehicle);
 
 		return vehicle;
 
@@ -111,10 +112,7 @@ public class VehicleRepositoryService {
 
 	}
 
-	public VehicleDTO fromDTO(Vehicle vehicle) {
-		return new VehicleDTO(vehicle);
-
-	}
+	
 
 	
 
