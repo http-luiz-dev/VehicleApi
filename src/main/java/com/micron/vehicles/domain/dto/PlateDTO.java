@@ -11,9 +11,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class PlateDTO {
 
-	@NotEmpty(message = "location field can't be empty")
+	
 	private String location;
 
+	@NotEmpty
 	private String plateValue;
 	
 	

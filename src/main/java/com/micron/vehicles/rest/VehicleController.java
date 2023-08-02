@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.micron.vehicles.domain.Vehicle;
+import com.micron.vehicles.domain.dto.PlateDTO;
 import com.micron.vehicles.domain.dto.VehicleDTO;
 import com.micron.vehicles.repositorys.service.VehicleRepositoryService;
 
@@ -60,8 +61,9 @@ public class VehicleController {
 	}
 
 
-	@PatchMapping("/{plateValue}")
-	public ResponseEntity<VehicleDTO> updateVehiclePlate(@PathVariable String plateValue){	
+	@PatchMapping
+	public ResponseEntity<VehicleDTO> updateVehiclePlate(@RequestBody PlateDTO plate){	
+		String plateValue = plate.getPlateValue();
 		return ResponseEntity.ok().body(new VehicleDTO(service.updateVehicleToMercosulPlate(plateValue)));
 	}	
 }
