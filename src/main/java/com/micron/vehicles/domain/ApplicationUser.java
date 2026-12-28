@@ -8,6 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,6 +25,7 @@ public class ApplicationUser {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "ID")
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	private Long id;
 	
 	@Column(name = "LOGIN")
@@ -30,6 +33,7 @@ public class ApplicationUser {
 	private String login;
 	
 	@Column(name = "PASSWORD")
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@NotEmpty(message = "password field is required")
 	private String password;
 	

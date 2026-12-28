@@ -3,9 +3,11 @@ package com.micron.vehicles.rest;
 import java.net.URI;
 import java.util.List;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -45,7 +47,10 @@ public class UserController {
 	}
 
 	@PostMapping
-	public ResponseEntity<ApplicationUser> save(@RequestBody @Valid ApplicationUser user){
+	public ResponseEntity<ApplicationUser> save(@RequestBody @Valid ApplicationUser user, HttpServletRequest request){
+		if(user.isAdmin() && !request.isUserInRole("ADMIN")) {
+			throw new AccessDeniedException("Only an admin can register another admin");
+		}
 		String encryptedPassword = passwordEncoder.encode(user.getPassword());
 		user.setPassword(encryptedPassword);
 
