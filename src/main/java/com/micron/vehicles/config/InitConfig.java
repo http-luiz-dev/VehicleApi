@@ -38,7 +38,7 @@ public class InitConfig {
 		Plate mockMercosulPlate = new MercosulPlate("Belem-PA");
 
 		
-		Owner mockOwner = new Owner("REMOVIDO", "REMOVIDO");
+		Owner mockOwner = new Owner("Maria Exemplo", "52998224725");
 		
 		Date yearFromMockModels = new Date();
 		

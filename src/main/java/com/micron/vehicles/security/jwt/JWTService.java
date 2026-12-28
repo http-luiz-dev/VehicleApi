@@ -21,7 +21,7 @@ public class JWTService {
 	@Value("${security.jwt.expiracao}")
 	private String expiration;
 
-	@Value("${security.jwt.signatureKey ")
+	@Value("${security.jwt.signatureKey}")
 	private String signatureKey;
 
 	public String generateToken(ApplicationUser user) {
