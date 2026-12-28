@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -31,7 +32,11 @@ public class InitConfig {
 	@Autowired
 	private ModelRepository modelRepository;
 	@Bean
-	public void mockDataBaseInitializer() {
+	public ApplicationRunner mockDataBaseInitializer() {
+		return args -> insertMockData();
+	}
+
+	private void insertMockData() {
 		
 		
 		Plate mockBrazilPlate = new BrazilPlate("Belem-PA");

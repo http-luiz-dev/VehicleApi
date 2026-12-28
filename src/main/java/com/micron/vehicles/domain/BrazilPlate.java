@@ -1,6 +1,6 @@
 package com.micron.vehicles.domain;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 import com.micron.vehicles.domain.service.BrazilPlateService;
 

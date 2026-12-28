@@ -2,7 +2,7 @@ package com.micron.vehicles.rest.errors;
 
 import java.time.Instant;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.micron.vehicles.exception.*;
 import org.springframework.http.HttpStatus;
